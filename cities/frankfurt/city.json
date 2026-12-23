@@ -1,0 +1,62 @@
+{
+  "v": 1,
+  "id": "frankfurt",
+  "name": "Frankfurt",
+  "title": "Living Frankfurt",
+  "region": "Frankfurt Rhine-Main",
+  "description": "A miniature Frankfurt that runs on the real city's data.",
+  "tz": "Europe/Berlin",
+  "units": "metric",
+  "center": { "lat": 50.0744, "lon": 8.6222 },
+  "bounds": { "south": 49.9845, "west": 8.4822, "north": 50.1643, "east": 8.7622 },
+  "air": { "lat": 50.03, "lon": 8.56, "nm": 40 },
+  "airport": {
+    "icao": "EDDF",
+    "iata": "FRA",
+    "name": "Frankfurt Main",
+    "lat": 50.0267,
+    "lon": 8.5584,
+    "groundM": 111,
+    "geoidM": 48,
+    "runways": [
+      ["07C", 50.03260040283203, 8.534629821777344, "25C", 50.045101165771484, 8.586979866027832],
+      ["07L", 50.03710174560547, 8.497079849243164, "25R", 50.045799255371094, 8.533720016479492],
+      ["07R", 50.02750015258789, 8.534170150756836, "25L", 50.04010009765625, 8.586529731750488],
+      ["18", 50.034154, 8.525944, "36", 49.998493, 8.526297]
+    ]
+  },
+  "view": {
+    "open": { "x": 2600, "z": -4200, "dist": 5200, "az": 20, "tilt": 30 },
+    "openPhone": { "x": 2600, "z": -4200, "dist": 6800, "az": 20, "tilt": 32 }
+  },
+  "places": [
+    ["Centre", { "x": 0, "z": 0, "dist": 4500, "az": 20, "tilt": 36 }],
+    ["Whole city", { "x": 0, "z": 0, "dist": 22000, "az": 0, "tilt": 50 }],
+    ["Skyline", { "x": 3535, "z": -4181, "dist": 2400, "az": 20, "tilt": 36 }],
+    ["Main Tower", { "x": 3535, "z": -4181, "dist": 2200, "az": 20, "tilt": 38 }],
+    ["Commerzbank Tower", { "x": 3750, "z": -3981, "dist": 2000, "az": 40, "tilt": 40 }],
+    ["Messeturm", { "x": 1643, "z": -4292, "dist": 1800, "az": 330, "tilt": 40 }],
+    ["European Central Bank", { "x": 5842, "z": -2724, "dist": 1800, "az": 70, "tilt": 36 }],
+    ["Hauptbahnhof", { "x": 2914, "z": -3614, "dist": 1500, "az": 30, "tilt": 36 }],
+    ["Römerberg", { "x": 4250, "z": -4014, "dist": 1400, "az": 20, "tilt": 40 }],
+    ["Frankfurt Airport", { "x": -4285, "z": 4059, "dist": 6000, "az": 300, "tilt": 34 }]
+  ],
+  "labels": {
+    "water": [
+      ["Main", 4200, -3900, 24],
+      ["Main", -2600, 2400, 24],
+      ["Osthafen", 6200, -2300, 8]
+    ]
+  },
+  "text": {
+    "searchHint": "Try “Main Tower”, “Hauptbahnhof”, “FRA”, “EDDF” or “Römerberg”.",
+    "credits": [
+      "Buildings, streets, water and trees: © ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " (ODbL), and Overture Maps Foundation. Aircraft: ", ["adsb.lol", "https://adsb.lol/"], " (ODbL). Weather: ",
+      ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0). Built on ", ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
+      " by Philip Anderson (MIT). "
+    ],
+    "standing": "An independent experiment. Not affiliated with or endorsed by Fraport, the City of Frankfurt or any data provider. Not for navigation, safety or travel decisions."
+  },
+  "repo": "https://github.com/Jiahong-Que-9527/living-frankfurt"
+}

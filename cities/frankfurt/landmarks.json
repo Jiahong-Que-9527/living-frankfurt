@@ -1,0 +1,12 @@
+{
+  "note": "Reference coordinates for Batch 2 (visual pass). Not read by the engine: camera poses for these live in city.json 'places', and bake materials come from bake.json 'landmarks'. Sources: OpenStreetMap.",
+  "landmarks": [
+    { "name": "Frankfurt Airport (FRA/EDDF)", "lat": 50.0379, "lon": 8.5622, "note": "Four runways (07C/25C, 07L/25R, 07R/25L, 18/36) already in city.json airport.runways from OurAirports; groundM 111, geoidM 48." },
+    { "name": "Main Tower", "lat": 50.1120, "lon": 8.6717, "heightM": 200, "note": "Glass tower with public deck; antenna to 240 m." },
+    { "name": "Commerzbank Tower", "lat": 50.1102, "lon": 8.6747, "heightM": 259, "note": "Tallest in the city; glass with green atrium spire to 300 m." },
+    { "name": "Messeturm", "lat": 50.1130, "lon": 8.6452, "heightM": 257, "note": "Postmodern granite tower at the fairground; OSM height may be missing, comes out too short without it." },
+    { "name": "European Central Bank (ECB)", "lat": 50.0989, "lon": 8.7040, "heightM": 185, "note": "Glass twin-tower HQ east of the centre on the Main." },
+    { "name": "Frankfurt Hauptbahnhof", "lat": 50.1069, "lon": 8.6630, "note": "Terminus with the big steel/iron train shed; hall roof is a landmark silhouette." },
+    { "name": "Römerberg", "lat": 50.1105, "lon": 8.6817, "note": "Old-town square: Römer city hall, half-timbered Ostzeile, Kaiserdom St. Bartholomäus one block north (50.1110, 8.6848)." }
+  ]
+}
