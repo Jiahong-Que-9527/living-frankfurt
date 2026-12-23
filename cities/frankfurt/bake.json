@@ -1,15 +1,28 @@
 {
   "osm": "https://download.geofabrik.de/europe/germany/hessen/hessen-latest.osm.pbf",
   "gtfs": [],
+  "maxHeight": 340,
+  "parts": 25,
+  "heights": { "^Haus zum Römer$": 22, "^ehem\\.Großmarkthalle$": 23 },
+  "dense": ["Altstadt", "Innenstadt", "Bahnhofsviertel", "Gutleutviertel", "Gallus", "Westend Süd", "Westend Nord", "Nordend West", "Nordend Ost", "Ostend", "Bornheim", "Bockenheim", "Sachsenhausen Nord", "Höchst"],
   "landmarks": [
-    ["Commerzbank Tower", "glass", 0],
-    ["Main Tower", "glass", 0],
-    ["Messeturm", "modern", 0],
-    ["Europäische Zentralbank|European Central Bank", "glass", 0],
-    ["Hauptbahnhof", "industrial", 0],
-    ["Kaiserdom|St. Bartholomäus", "civic", 3],
-    ["Römer", "civic", 0],
-    ["Alte Oper", "civic", 3],
-    ["Henninger-Turm", "industrial", 0]
+    ["^Commerzbank Tower$", "modern", 0, 1],
+    ["^Main Tower$", "glass", 0, 3],
+    ["^Messeturm$", "brick", 0, 0],
+    ["^Europäische Zentralbank$", "glass", 0, 3],
+    ["^ehem\\.Großmarkthalle$", "brick", 0, 3],
+    ["^Tower 185$", "brick", 0, 3],
+    ["^Omniturm$", "glass", 0, 1],
+    ["^Taunus ?turm$", "stone", 0, 2],
+    ["^FOUR Frankfurt$", "glass", 0, 0],
+    ["^(ONE|Trianon|Turm [AB]|Skyper|Gallileo Hochhaus|WestendGate)$", "glass", 0, 1],
+    ["^(OpernTurm|Westend Tower|Japan Center)$", "stone", 0, 0],
+    ["^(Silberturm|Eurotower|Marienturm|Grand Tower|One Forty West)$", "modern", 0, 0],
+    ["^Europaturm$", "concrete", 0, 1],
+    ["^Henninger Turm$", "concrete", 0, 1],
+    ["^Kaiserdom St\\. Bartholomäus$", "brick", 0, 3],
+    ["^Paulskirche$", "brick", 0, 3],
+    ["^Haus zum Römer$", "stone", 0, 0],
+    ["^Alte Oper$", "stone", 0, 2]
   ]
 }

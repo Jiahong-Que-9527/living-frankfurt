@@ -26,26 +26,28 @@
     ]
   },
   "view": {
-    "open": { "x": 2600, "z": -4200, "dist": 5200, "az": 20, "tilt": 30 },
-    "openPhone": { "x": 2600, "z": -4200, "dist": 6800, "az": 20, "tilt": 32 }
+    "open": { "x": 3680, "z": -4020, "dist": 2850, "az": 288, "tilt": 13 },
+    "openPhone": { "x": 3650, "z": -4050, "dist": 4200, "az": 292, "tilt": 16 }
   },
   "places": [
-    ["Centre", { "x": 0, "z": 0, "dist": 4500, "az": 20, "tilt": 36 }],
-    ["Whole city", { "x": 0, "z": 0, "dist": 22000, "az": 0, "tilt": 50 }],
-    ["Skyline", { "x": 3535, "z": -4181, "dist": 2400, "az": 20, "tilt": 36 }],
-    ["Main Tower", { "x": 3535, "z": -4181, "dist": 2200, "az": 20, "tilt": 38 }],
-    ["Commerzbank Tower", { "x": 3750, "z": -3981, "dist": 2000, "az": 40, "tilt": 40 }],
-    ["Messeturm", { "x": 1643, "z": -4292, "dist": 1800, "az": 330, "tilt": 40 }],
-    ["European Central Bank", { "x": 5842, "z": -2724, "dist": 1800, "az": 70, "tilt": 36 }],
-    ["Hauptbahnhof", { "x": 2914, "z": -3614, "dist": 1500, "az": 30, "tilt": 36 }],
-    ["Römerberg", { "x": 4250, "z": -4014, "dist": 1400, "az": 20, "tilt": 40 }],
-    ["Frankfurt Airport", { "x": -4285, "z": 4059, "dist": 6000, "az": 300, "tilt": 34 }]
+    ["Mainhattan Skyline", { "x": 3620, "z": -4130, "dist": 2850, "az": 312, "tilt": 10 }],
+    ["Frankfurt Airport (FRA)", { "x": -4150, "z": 4000, "dist": 10300, "az": 245, "tilt": 29 }],
+    ["FRA Approach Corridor", { "x": 3780, "z": -3720, "dist": 6500, "az": 336, "tilt": 4.4 }],
+    ["Terminals & Runways", { "x": -3700, "z": 3300, "dist": 6500, "az": 312, "tilt": 24 }],
+    ["Main River & ECB", { "x": 5000, "z": -3850, "dist": 3000, "az": 274, "tilt": 13 }],
+    ["Römerberg & Old Town", { "x": 4480, "z": -3840, "dist": 1500, "az": 300, "tilt": 20 }],
+    ["Hauptbahnhof", { "x": 2950, "z": -3620, "dist": 1500, "az": 60, "tilt": 24 }],
+    ["Alte Oper & Taunusanlage", { "x": 3500, "z": -4560, "dist": 1400, "az": 40, "tilt": 27 }],
+    ["Europaturm", { "x": 2480, "z": -6350, "dist": 2300, "az": 352, "tilt": 10 }],
+    ["Whole city", { "x": 500, "z": -600, "dist": 24000, "az": 20, "tilt": 44 }]
   ],
   "labels": {
     "water": [
-      ["Main", 4200, -3900, 24],
-      ["Main", -2600, 2400, 24],
-      ["Osthafen", 6200, -2300, 8]
+      ["Main", 4420, -3780, 24],
+      ["Main", 2620, -2560, 24],
+      ["Main", 500, -1617, 24],
+      ["Main", -2500, -1582, 24],
+      ["Osthafen", 6600, -3850, 8]
     ]
   },
   "text": {

@@ -23,7 +23,8 @@ sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from geo import *
 
 GEO, OUT = sys.argv[1], sys.argv[2]
-# what only someone local knows, all optional: {"fresh": [names of dammed or fresh water], "dense": [area names], "landmarks": [[regex, style, tint]]}
+# what only someone local knows, all optional: {"fresh": [names of dammed or fresh water], "dense": [area names], "landmarks": [[regex, style, tint, variant?]],
+# "maxHeight": metres (120), "parts": use OSM building parts for anything at least this tall, "heights": {regex: metres}}
 BAKE = json.load(open(os.path.join(CITY_DIR, 'bake.json'), encoding='utf8')) if os.path.exists(os.path.join(CITY_DIR, 'bake.json')) else {}
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
 Q = 16.0
@@ -419,11 +420,14 @@ def style(hood, h, area, cls, sub, rnd):
     return 'stone' if rnd < .5 else ('modern' if rnd < .8 else 'brick')
 
 # Named landmarks get their own materials (tints: 3 white steeple or tower, 9 white structure): bake.json "landmarks"
-LANDMARKS = [(re.compile(p, re.I), sty, tint) for p, sty, tint in BAKE.get('landmarks', [])]
+# An optional fourth value, 0 to 3, picks one of the style's four wall colours; without it the colour is by chance.
+LANDMARKS = [(re.compile(q[0], re.I), q[1], q[2], q[3] if len(q) > 3 else None) for q in BAKE.get('landmarks', [])]
 def landmark(nm):
-    for rx, sty, tint in LANDMARKS:
-        if rx.search(nm or ''): return sty, tint
+    for rx, sty, tint, var in LANDMARKS:
+        if rx.search(nm or ''): return sty, tint, var
     return None
+MAX_H = float(BAKE.get('maxHeight', 120))
+HEIGHTS = [(re.compile(p, re.I), float(v)) for p, v in BAKE.get('heights', {}).items()]
 
 def rnd01(x, n): return (math.sin(x * 12.9898 + n * 78.233) * 43758.5453) % 1.0
 class BMesh:
@@ -489,6 +493,70 @@ LIGHTS = {k: np.array(v[:1200]) for k, v in LIGHTS.items()}
 # Canopy areas for organic tree synthesis in woods, parks & nature reserves 
 CANOPY_DENSITY = {'wood': 18.0, 'park': 28.0, 'reserve': 34.0, 'golf': 48.0, 'scrub': 42.0, 'cemetery': 38.0}
 
+# ---- building parts (OSM Simple 3D Buildings): the setbacks, crowns, spires and vaults of tall buildings. Off unless bake.json has "parts".
+# wall colours of the renderer's styles, in its own order (web/src/engine/buildings.ts), to match a part's mapped colour
+WALLS = {'brick': ((.43, .235, .18), (.50, .295, .225), (.39, .225, .18), (.54, .37, .29)), 'stone': ((.72, .67, .58), (.66, .61, .53), (.76, .72, .65), (.60, .56, .50)),
+         'concrete': ((.60, .58, .54), (.66, .63, .57), (.54, .53, .51), (.58, .52, .46)), 'glass': ((.22, .30, .36), (.28, .36, .40), (.18, .24, .30), (.34, .38, .40)),
+         'modern': ((.56, .55, .53), (.64, .60, .55), (.40, .38, .37), (.58, .40, .31))}
+CSS = {'white': 'ffffff', 'lightgray': 'd3d3d3', 'lightgrey': 'd3d3d3', 'gray': '808080', 'grey': '808080', 'darkgray': 'a9a9a9', 'darkgrey': 'a9a9a9', 'black': '000000', 'silver': 'c0c0c0', 'beige': 'f5f5dc', 'brown': 'a52a2a', 'red': 'ff0000', 'blue': '0000ff', 'green': '008000', 'yellow': 'ffff00'}
+STUFF = {'glass': ('glass',), 'mirror': ('glass',), 'brick': ('brick',), 'concrete': ('concrete',), 'stone': ('stone', 'brick'), 'sandstone': ('stone', 'brick'), 'limestone': ('stone',), 'metal': ('modern', 'glass')}
+def shade(var, r):
+    """The per-building random number, moved into the quarter that gives wall colour `var` and to a value whose windows are lit at night."""
+    ok = [q for q in range(var * 64 + 1, min(255, var * 64 + 63)) if (q / 255 * 29.3) % 1 > .5]; return ok[int(r * len(ok)) % len(ok)] / 255 + 1e-4
+def part_look(t, dflt):
+    """style, variant of a part from its mapped colour and material, or the building's own"""
+    mat, col = STUFF.get(t.get('building:material', '')), t.get('building:colour', '').lower().lstrip('#'); col = CSS.get(col, col)
+    if len(col) == 3: col = ''.join(c * 2 for c in col)
+    if re.fullmatch('[0-9a-f]{6}', col):
+        rgb = [(int(col[k:k + 2], 16) / 255) ** 2.2 for k in (0, 2, 4)]
+        return min((sum((a - b) ** 2 for a, b in zip(rgb, w)), sty, k) for sty in (mat or WALLS) for k, w in enumerate(WALLS[sty]))[1:]
+    return (mat[0], None) if mat and not dflt[2] else dflt[:2]
+def part_size(t):
+    """top, bottom in metres above the ground; top is None when nobody mapped it"""
+    lv, ml = parse_num(t.get('building:levels')), parse_num(t.get('building:min_level')); top = parse_num(t.get('height'))
+    if top is None and lv: top = lv * 3.2 + 1.2
+    lo = parse_num(t.get('min_height')); return top, lo if lo is not None else (ml or 0) * 3.2
+def vault(c, z0, z1, eave, ridge, n=10):
+    """a barrel roof along the long side of the box c, with its walls"""
+    m = np.linspace(0, math.pi, n + 1); s = (1 - np.cos(m)) / 2; z = eave + np.sin(m) * (ridge - eave); V, I = [], []
+    for a, b in ((c[0], c[3]), (c[1], c[2])): V.append(np.column_stack([a + (b - a) * s[:, None], z]))
+    V = np.concatenate(V); k = n + 1
+    for i in range(n): I += [i, k + i, i + 1, i + 1, k + i, k + i + 1]
+    for o, f in ((0, 1), (k, 0)):
+        for i in range(1, n): I += [o, o + i, o + i + 1] if f else [o, o + i + 1, o + i]
+    v, t = extrude(Polygon(c), z0, eave, 0); return np.concatenate([v, V]), np.concatenate([t, np.array(I) + len(v)])
+ROUNDED = {'pyramidal': ((1, 0), (0, 1)), 'cone': ((1, 0), (0, 1)), 'dome': tuple((math.cos(a), math.sin(a)) for a in np.linspace(0, math.pi / 2, 6)), 'onion': ((1, 0), (1.12, .16), (1.0, .36), (.62, .56), (.24, .74), (0, 1))}
+def part_mesh(p, z0, lo, top, t, below):
+    """walls and roof of one part; z0 is the ground, lo and top are above it"""
+    rs = t.get('roof:shape', ''); o = obb(p); w = o[2] if o else 0; rh = parse_num(t.get('roof:height')); ps = p.simplify(.25); ps = ps if ps.geom_type == 'Polygon' and ps.is_valid else p
+    if rh is None: rh = {'round': w * .3, 'pyramidal': w * .5, 'cone': w * .5, 'dome': w * .5, 'onion': w * .8, 'gabled': min(5., w * .35), 'hipped': min(5., w * .35)}.get(rs, 0)
+    rh = min(rh, top - lo - .1); eave = z0 + top - rh
+    if rs == 'round' and rh > .5 and o and p.area / o[3] > .75: return vault(o[0], z0 + lo - below, z0 + top, eave, z0 + top)
+    if rs in ('gabled', 'hipped') and rh > .5 and o and p.area / o[3] > .75: return gable(o[0], z0 + lo, eave, z0 + top, .25 if rs == 'hipped' else 0., below)
+    if rs in ROUNDED and rh > .5:
+        v, i = extrude(ps, z0 + lo, eave, below); r = np.asarray(shapely.geometry.polygon.orient(ps).exterior.coords)[:-1, :2]; c = np.asarray(ps.centroid.coords)[0]; k = len(r)
+        prof = ROUNDED[rs]; V = [np.column_stack([c + (r - c) * s, np.full(k, eave + q * rh)]) for s, q in prof]; a = np.arange(k); j = (a + 1) % k
+        I = [np.column_stack([m * k + a, m * k + j, m * k + k + a, m * k + j, m * k + k + j, m * k + k + a]).reshape(-1) for m in range(len(prof) - 1)]
+        return np.concatenate([v, *V]), np.concatenate([i, np.concatenate(I) + len(v)])
+    v, i = extrude(ps, z0 + lo, z0 + top, below)
+    if rs == 'skillion' and rh > .5 and o:  # the slope falls toward roof:direction, or across the short side when nobody said
+        d = parse_num(t.get('roof:direction')); u = np.array([math.sin(math.radians(d)), math.cos(math.radians(d))]) if d is not None else (o[0][2] - o[0][1]) / max(o[2], .1)
+        q = v[:, :2] @ u; hi = v[:, 2] > z0 + top - .01; v[hi, 2] -= (q[hi] - q.min()) / max(np.ptp(q), .1) * rh
+    return v, i
+PARTS = collections.defaultdict(list); LONE = collections.defaultdict(list)
+if BAKE.get('parts') is not None and len(bg):
+    gt = STRtree(bg)
+    for g, t in L.get('part', []):
+        if t.get('location') == 'underground' or g.area < .4: continue
+        hit = gt.query(g.representative_point(), predicate='within')
+        if len(hit): PARTS[int(min(hit, key=lambda k: BAREA[k]))].append((g, t))
+        elif (part_size(t)[0] or 0) >= BAKE['parts']: c = g.centroid; LONE[(int(c.x // TILE), int(c.y // TILE))].append((g, t))
+    # parts only where they say more than the outline does: tall enough, and not contradicted by a much taller outline
+    for k in list(PARTS):
+        top = max((part_size(t)[0] or 0) for _, t in PARTS[k])
+        if top < BAKE['parts'] or (rows[k][0] or 0) > 1.35 * top: del PARTS[k]
+    log('buildings drawn from parts', len(PARTS), 'parts', sum(map(len, PARTS.values())), 'parts on their own', sum(map(len, LONE.values())))
+
 def building_tile(tx, ty):
     x0, n0 = tx * TILE, ty * TILE; ox, on = x0 + 500, n0 + 500; bx = box(x0, n0, x0 + TILE, n0 + TILE)
     B, M = BMesh(), BMesh(); names = {}; info = []; tall = []
@@ -508,6 +576,16 @@ def building_tile(tx, ty):
         if name: k = names.setdefault(name, len(names) + 1)
         info.append([round((x_0 - ox) * 4), round((n_0 - on) * 4), round((x_1 - ox) * 4), round((n_1 - on) * 4), round(z0 * 4), round(top * 4), k])
 
+    def add_part(p, t, z0, top, lo, look, r, tint):
+        sty_name, var = look; sty = STY[sty_name]; q = shade(var, r) if var is not None else r
+        if t.get('building:material') == 'metal' and p.area < 30: sty = STY['structure']
+        v, i = part_mesh(p, z0, lo, min(top, MAX_H), t, 4. if lo < .5 else 0.); B.add(v, z0, sty, q, i, z0 + min(top, MAX_H), ox, on, tint)
+        if top - lo > 6: M.add(v, z0, sty, q, i, z0 + min(top, MAX_H), ox, on, tint); tall.append((v, z0, sty, q, i, z0 + min(top, MAX_H), p.area, tint))
+
+    for g, t in LONE.get((tx, ty), []):
+        for p in polys(g):
+            c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); top, lo = part_size(t); r = rnd01(c[0, 0], c[0, 1]); lm = landmark(t.get('name', ''))
+            add_part(p, t, z0, top, lo, part_look(t, (lm[0], lm[2], True) if lm else ('glass', None, False)), r, lm[1] if lm else 0); rec(*p.bounds, z0, z0 + min(top, MAX_H), t.get('name', ''))
     ks = BYT.get((tx, ty), [])
     for k in ks:
         hgt, fl, minh, rs, sub, cls, parts, name, _ = rows[k]; g = bg[k]; x, n = cent[k]
@@ -538,11 +616,27 @@ def building_tile(tx, ty):
             elif BAREA[k] < 45: h = 3.4
             elif BAREA[k] < 240: h = 6.8 + rnd01(x, n) * 2.2
             else: h = 8.0
-        h = float(np.clip(h, 2.6, 120)); r = rnd01(x, n)
+        for rx, v in HEIGHTS:
+            if rx.search(nm): h = v
+        h = float(np.clip(h, 2.6, MAX_H)); r = rnd01(x, n)
         lm = landmark(nm)
+        if lm and lm[2] is not None: r = shade(lm[2], r)
+        if k in PARTS:
+            c = shapely.get_coordinates(g); z0 = float(height(c[:, 0], c[:, 1]).min()); low = h if h <= 40 else 18.
+            dflt = (lm[0], lm[2], True) if lm else (style(hood, max(part_size(t)[0] or 0 for _, t in PARTS[k]), g.area, bcls, sub or '', r), None, False); peak = 0
+            for q, t in PARTS[k]:
+                top, lo = part_size(t); top = top if top is not None else max(low, lo + 3); peak = max(peak, top)
+                if top - lo < .2: continue
+                for p in polys(q): add_part(p, t, z0, top, lo, part_look(t, dflt), r, lm[1] if lm else 0)
+            # what no part covers is the podium
+            rest = g.buffer(0).difference(shapely.unary_union([q.buffer(.3) for q, t in PARTS[k] if part_size(t)[1] < 5]))
+            if rest.area > max(60, .08 * g.area):
+                for p in polys(rest.buffer(-1).buffer(1)):
+                    if p.area > 40: add_part(p, {}, z0, low, 0, dflt[:2], r, lm[1] if lm else 0)
+            rec(*g.bounds, z0, z0 + min(peak, MAX_H), nm); continue
         for p in polys(g):
             c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
-            sty_name, tint = lm if lm else (style(hood, h, area, bcls, sub or '', r), 0)
+            sty_name, tint = lm[:2] if lm else (style(hood, h, area, bcls, sub or '', r), 0)
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
             rec(*p.bounds, z0, z0 + h, nm)
