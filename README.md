@@ -1,3 +1,23 @@
+# Living Frankfurt
+
+**A live 3D model of Frankfurt am Main, built on open city data.** See it at **[frankfurt.airque.org](https://frankfurt.airque.org)**.
+
+This is Jiahong Que's Frankfurt adaptation of [Living Boston](https://github.com/RealMithrandir/living-boston) by [Philip Anderson](https://pja.fyi),
+who created the original engine, interface and Boston city model. Both are under the [MIT License](LICENSE).
+
+**Added for Frankfurt** (in [`cities/frankfurt`](cities/frankfurt)):
+
+- City configuration, landmarks, saved views and map build
+- Trains, trams and buses, with positions estimated from the timetable and reported delays
+- Weather, official warnings, air quality and River Main readings from German public sources
+- Frankfurt-specific rules and tests
+
+Every source, with its license and known limits, is listed in [DATA_SOURCES.md](cities/frankfurt/DATA_SOURCES.md).
+
+The original Living Boston README follows.
+
+---
+
 # Living Boston
 
 **A miniature Boston that runs on the real city's data.** Trains, buses, ships and planes move where they really are.
