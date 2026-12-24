@@ -51,4 +51,4 @@ input[type=search]{width:100%;padding:8px 0;border-bottom:1px solid var(--line);
 .prov.b-estimated b{color:#8fc0d6}
 .card .quiet{color:var(--dim)}
 /* a long drawer shades its lower edge while there is more below; the cover scrolls with the end of the text */
-.drawer{background:linear-gradient(#15191e00,#15191e 75%) bottom/100% 34px no-repeat local,linear-gradient(#e9c98c00,#e9c98c73) bottom/100% 34px no-repeat scroll,var(--bg);scrollbar-color:#fff6 transparent}
+.drawer{background:linear-gradient(#15191e00,#15191e 75%) bottom/100% 34px no-repeat local,linear-gradient(#e9c98c00,#e9c98c8c) bottom/100% 12px no-repeat scroll,var(--bg);scrollbar-color:#fff6 transparent}

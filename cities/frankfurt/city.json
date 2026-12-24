@@ -83,7 +83,7 @@
       "infra": "Satellites",
       "buoys": "River gauges",
       "stations": "U- and S-Bahn stations",
-      "sky": "Sky & satellites"
+      "sky": "Astronomy & passes"
     },
     "groups": { "Harbor & sky": "River & sky" },
     "feedMax": { "transit-alert": 2 },
