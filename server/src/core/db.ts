@@ -8,6 +8,9 @@ import type { Store } from './store.ts';
 /** [id, kind, lat, lon, alt, heading, speed, label, color] */
 export type FrameRow = [string, string, number, number, number, number, number, string, string];
 
+/** True for a stored row or observation that came from one of these sources: ids read `source:…` or `rule:source:…`. */
+export const fromSource = (id: string, sources: string[]) => sources.some((s) => id.startsWith(s + ':') || id.includes(':' + s + ':'));
+
 export class Db {
   db: Database.Database;
   constructor(path: string) {

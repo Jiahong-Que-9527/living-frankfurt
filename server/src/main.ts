@@ -9,7 +9,7 @@ import { Busy, BodyCache, clientKey, Gate, RateLimiter } from './core/guard.ts';
 import { installLog } from './core/log.ts';
 import { startWatchdog } from './core/watchdog.ts';
 import { Streams } from './core/stream.ts';
-import { Db } from './core/db.ts';
+import { Db, fromSource } from './core/db.ts';
 import { loadEnv } from './core/env.ts';
 import { cityHelper, loadAdapters, loadRegistry, loadRules, ROOT, tilesCity, tilesDir } from './core/load.ts';
 import type { AdapterContext } from './core/adapter.ts';
@@ -32,7 +32,10 @@ try { db = new Db(join(DATA, 'living.db')); } catch (e) { console.error('history
 { const was = db?.kvGet('city'); if (was && was !== CITY.id) { console.error(`${DATA} holds the history of "${was}", and this is "${CITY.id}". Set DATA_DIR to another folder, or remove this one.`); process.exit(1); } if (db && !was) db.kvSet('city', CITY.id); }
 const registry = loadRegistry();
 const skip = (process.env.DISABLE_ADAPTERS ?? '').split(',').filter(Boolean).map((s) => new RegExp(s.trim()));
-const adapters = (await loadAdapters()).filter((a) => !skip.some((r) => r.test(a.id)));
+const found = await loadAdapters(), adapters = found.filter((a) => !skip.some((r) => r.test(a.id)));
+// a feed that is switched off leaves the replay too: what it stored earlier is kept until pruned, but not served
+const off = found.filter((a) => !adapters.includes(a)).map((a) => a.id);
+const rowsJson = (raw: string) => (off.length ? JSON.stringify((JSON.parse(raw) as [string][]).filter((r) => !fromSource(r[0], off))) : raw);
 const runners = adapters.map((a) => new Runner(a, store, db));
 console.log(`${adapters.length} adapters, ${registry.length} registry records`);
 // moving things first, everything else staggered so start-up is gentle on everyone
@@ -152,12 +155,12 @@ async function api(req: IncomingMessage, res: ServerResponse, u: URL) {
       // whole five-minute blocks: identical for everyone, so the CDN and a small cache absorb replays
       const b = num(q.get('b'), NaN), end = (b + 1) * 300e3; if (!db || !Number.isInteger(b) || b < 5e6 || b > 2e7) return send(req, res, { error: 'bad block' }, 400);
       const closed = end < Date.now() - 20e3, k = `b${b}${closed ? '' : ':' + Math.floor(Date.now() / 15000)}`; let out = blocks.get(k);
-      if (!out) { out = await heavy.run(async () => { const hit = blocks.get(k); if (hit) return hit; const f = db!.block(b); return gz('[' + f.map((x) => `{"t":${x.t * 1000},"rows":${gunzipSync(x.body).toString()}}`).join(',') + ']', { level: 5 }); }); blocks.set(k, out); }
+      if (!out) { out = await heavy.run(async () => { const hit = blocks.get(k); if (hit) return hit; const f = db!.block(b); return gz('[' + f.map((x) => `{"t":${x.t * 1000},"rows":${rowsJson(gunzipSync(x.body).toString())}}`).join(',') + ']', { level: 5 }); }); blocks.set(k, out); }
       return body(res, out, closed ? 'public, max-age=86400' : 'public, max-age=10');
     }
     case '/api/history/context': {
       const t = Math.floor(num(q.get('t'), Date.now()) / 300e3) * 300e3;
-      return body(res, await cachedBody('ctx' + t, 60000, () => heavy.run(() => gz(JSON.stringify({ env: db?.envAt(t) ?? [], events: [], obs: db?.obsBetween(t - 3600e3, t + 300e3) ?? [] })))), 'public, max-age=60');
+      return body(res, await cachedBody('ctx' + t, 60000, () => heavy.run(() => gz(JSON.stringify({ env: db?.envAt(t) ?? [], events: [], obs: (db?.obsBetween(t - 3600e3, t + 300e3) ?? []).filter((o: { id: string }) => !fromSource(o.id, off)) })))), 'public, max-age=60');
     }
     case '/api/predictions': {
       const id = q.get('stop') ?? '';
