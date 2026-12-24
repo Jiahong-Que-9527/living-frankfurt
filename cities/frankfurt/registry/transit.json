@@ -1,0 +1,74 @@
+[
+ {
+  "id": "transit-vehicles",
+  "name": "Trains, trams and buses, worked out from timetable and reported delays",
+  "provider": "gtfs.de / DELFI e.V., on OpenStreetMap tracks",
+  "category": "transit",
+  "docs": "https://gtfs.de/en/feeds/",
+  "endpoint": null,
+  "dataType": "Computed here every 8 s",
+  "coverage": "U-Bahn, S-Bahn, tram, bus, regional and long-distance trains, SkyLine inside the map",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "own computation",
+  "updateFrequency": "8 s",
+  "observedLatency": null,
+  "license": "Built from CC BY 4.0 (timetable), CC BY-SA 4.0 (realtime) and ODbL (tracks and streets)",
+  "class": "near-real-time",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-24",
+   "result": "57 vehicles inside the map at 02:46 on 24 December, 53 of them with a live delay report; by the timetable about 340 at noon the same day and 430 on the morning of 5 January"
+  },
+  "limitations": "No operator here publishes vehicle positions without a key, so nothing is observed: a vehicle is placed between two stops by the clock along its line. Marked estimated when a delay report backs it, scheduled when none does. Whole-minute timetables are smoothed. Train lengths are representative. Trips added at short notice are missing.",
+  "adapter": "cities/frankfurt/adapters/transit/vehicles.ts"
+ },
+ {
+  "id": "transit-timetable",
+  "name": "Timetable and stations",
+  "provider": "gtfs.de, data from DELFI e.V.",
+  "category": "transit",
+  "docs": "https://gtfs.de/en/feeds/",
+  "endpoint": "https://download.gtfs.de/germany/nv_free/latest.zip",
+  "dataType": "GTFS static: nv_free, rv_free and fv_free, cut to the map",
+  "coverage": "Germany, cut to the map",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; one HEAD request an hour, one download a week",
+  "updateFrequency": "weekly",
+  "observedLatency": null,
+  "license": "CC BY 4.0, credit gtfs.de and DELFI e.V.",
+  "class": "scheduled",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-24",
+   "result": "290 MB read as a stream in 48 s; 45,164 trips on 297 lines and 2,591 stops from 2026-12-19 to 2027-01-18"
+  },
+  "limitations": "Covers about a month. No shapes or colours in the free files: courses are matched to OpenStreetMap, colours come from OpenStreetMap (U-Bahn, S-Bahn) and Wikidata (tram). Long-distance coaches are left out.",
+  "adapter": "cities/frankfurt/adapters/transit/vehicles.ts"
+ },
+ {
+  "id": "transit-realtime",
+  "name": "Reported delays, cancellations and service alerts",
+  "provider": "gtfs.de, from the transport companies' open data",
+  "category": "transit",
+  "docs": "https://gtfs.de/en/realtime/",
+  "endpoint": "https://realtime.gtfs.de/realtime-free.pb",
+  "dataType": "GTFS-realtime trip updates and service alerts",
+  "coverage": "Germany; trips in our timetable are kept",
+  "auth": "none",
+  "pricing": "free",
+  "rateLimit": "not published; one request a minute",
+  "updateFrequency": "10 s at the source, read every 60 s",
+  "observedLatency": "age of the file 0 to 20 s",
+  "license": "CC BY-SA 4.0, credit gtfs.de",
+  "class": "live",
+  "status": "integrated",
+  "tested": {
+   "at": "2026-12-24",
+   "result": "2 MB at 02:06 local time; 536 trips here with reports, on all nine U-Bahn and nine S-Bahn lines, most trams and night buses"
+  },
+  "limitations": "No vehicle positions. Trip names match only the newest timetable; reports are set aside while ours is being rebuilt. Alerts stay in German, as published.",
+  "adapter": "cities/frankfurt/adapters/transit/vehicles.ts"
+ }
+]

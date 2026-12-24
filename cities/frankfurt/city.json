@@ -26,8 +26,8 @@
     ]
   },
   "view": {
-    "open": { "x": 3680, "z": -4020, "dist": 2850, "az": 288, "tilt": 13 },
-    "openPhone": { "x": 3650, "z": -4050, "dist": 4200, "az": 292, "tilt": 16 }
+    "open": { "x": 3850, "z": -3980, "dist": 3900, "az": 292, "tilt": 20 },
+    "openPhone": { "x": 3700, "z": -4050, "dist": 5200, "az": 296, "tilt": 23 }
   },
   "places": [
     ["Mainhattan Skyline", { "x": 3620, "z": -4130, "dist": 2850, "az": 312, "tilt": 10 }],
@@ -51,15 +51,56 @@
     ]
   },
   "text": {
-    "searchHint": "Try “Main Tower”, “Hauptbahnhof”, “FRA”, “EDDF” or “Römerberg”.",
-    "credits": [
-      "Buildings, streets, water and trees: © ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      " (ODbL), and Overture Maps Foundation. Aircraft: ", ["adsb.fi", "https://adsb.fi/"], " (non-commercial) with ",
-      ["adsb.lol", "https://adsb.lol/"], " (ODbL) fallback. Weather: ",
-      ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0). Built on ", ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
-      " by Philip Anderson (MIT). "
+    "picture": "The Frankfurt skyline above the river Main as a 3D miniature at dusk",
+    "searchHint": "Try “Main Tower”, “Hauptbahnhof”, “U4”, “Tram 11”, “EDDF” or “Römerberg”.",
+    "layers": {
+      "rail": "U-Bahn & trams",
+      "commuter": "S-Bahn & trains",
+      "bus": "Buses",
+      "sea": "Ships on the Main",
+      "buoys": "River gauges",
+      "stations": "U- and S-Bahn stations",
+      "sky": "Sky & satellites"
+    },
+    "welcome": "The planes and ships here are where they last reported. Trains, trams and buses are placed by timetable and reported delays.",
+    "motion": "The planes are real and shown where they were last reported, usually a few seconds behind. The sun follows the real sky. The weather comes from the German weather service's station at the airport, or from a weather model when the station is silent. Trains, trams and buses move by the published timetable, corrected by reported delays where there are any, not live positions.",
+    "more": [
+      "Click a train, tram or bus for its line, destination, next stop and timing, and choose Ride along to travel with it. Its card says “Estimated” when a live delay report backs it and “Scheduled” when none does. Click a U- or S-Bahn station for its next departures.",
+      "City activity says which way the airport is working, west or east. That is inferred from aircraft tracks, not announced by the airport.",
+      "Click a building: several hundred carry a picture or Wikipedia's account, from Commerzbank Tower to the Paulskirche. Many of those articles are in German only.",
+      "Gauges give the level and flow of the Main every quarter of an hour, and four official stations the air quality every hour."
     ],
-    "standing": "An independent experiment. Not affiliated with or endorsed by Fraport, the City of Frankfurt or any data provider. Not for navigation, safety or travel decisions."
+    "credits": [
+      "Buildings, streets, tracks, water and trees: © ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " (ODbL), and Overture Maps Foundation. Timetable: ",
+      ["gtfs.de", "https://gtfs.de/"],
+      ", data from DELFI e.V. (CC BY 4.0), adapted. Delays and alerts: gtfs.de (",
+      ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+      "). Aircraft: ",
+      ["adsb.fi", "https://adsb.fi/"],
+      " (non-commercial) with ",
+      ["adsb.lol", "https://adsb.lol/"],
+      " (ODbL) fallback. Weather and warnings: Deutscher Wetterdienst (CC BY 4.0) through ",
+      ["Bright Sky", "https://brightsky.dev/"],
+      ", with ",
+      ["Open-Meteo", "https://open-meteo.com/"],
+      " (CC BY 4.0) as fallback. River: WSV, ",
+      ["PEGELONLINE", "https://www.pegelonline.wsv.de/"],
+      " (DL-DE-Zero 2.0). Air quality: ",
+      ["Umweltbundesamt", "https://www.umweltbundesamt.de/en/data/air/air-data"],
+      " and HLNUG (",
+      ["DL-DE-BY 2.0", "https://www.govdata.de/dl-de/by-2-0"],
+      "). Buildings' stories: ",
+      ["Wikidata", "https://www.wikidata.org/"],
+      " (CC0), Wikipedia (CC BY-SA 4.0) and Wikimedia Commons, credited on each card. Built on ",
+      ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
+      " by Philip Anderson (MIT). ",
+      ["Impressum", "https://airque.org/impressum"]
+    ],
+    "standing": "A personal, non-commercial project by Jiahong Que, who also builds AirQue, an open aviation data project. Not affiliated with or endorsed by Fraport, the City of Frankfurt or any data provider. Not for navigation, safety or travel decisions."
   },
-  "repo": "https://github.com/Jiahong-Que-9527/living-frankfurt"
+  "repo": "https://github.com/Jiahong-Que-9527/living-frankfurt",
+  "home": "https://frankfurt.airque.org",
+  "by": { "name": "Jiahong Que", "url": "https://github.com/Jiahong-Que-9527" }
 }

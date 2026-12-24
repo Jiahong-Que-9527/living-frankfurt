@@ -76,6 +76,10 @@ export interface City {
     bikeshare?: string; layers?: Record<string, string>;
     /** short paragraphs for About, on what else this city has to find */
     more?: string[];
+    /** what moves here and how that is known, after the description in About; for a city whose trains, buses and ferries are not all live */
+    motion?: string;
+    /** the same in a line, for the card a first visit opens with */
+    welcome?: string;
   };
   /** where the code is, for the About panel */
   repo?: string;

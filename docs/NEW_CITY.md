@@ -142,7 +142,7 @@ warning that coincides with fallen-tree reports. A city without the file runs fi
 
 ## 7. Words, pictures and tests
 
-- **`city.json` → `places`, `labels`, `text`**: saved views, names on the water, the search hint, credits, and who runs it.
+- **`city.json` → `places`, `labels`, `text`**: saved views, names on the water, the search hint, credits, and who runs it. If not everything that moves is a live position, say so in `text.motion` (the lines after the description in About) and `text.welcome` (the first visit's card).
 - **`boot.svg`**: the skyline drawn on the loading screen. Without it there is a plain horizon.
 - **`static/media/`**: `poster.jpg`, `social.jpg` (1200×630, the link preview) and `preview.mp4`, shown where the 3D scene cannot run.
   `node tools/dev/social.mjs <still.png>` makes `social.jpg` from a screenshot, with your title and description on it.
