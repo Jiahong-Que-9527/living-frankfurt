@@ -54,7 +54,8 @@
     "searchHint": "Try “Main Tower”, “Hauptbahnhof”, “FRA”, “EDDF” or “Römerberg”.",
     "credits": [
       "Buildings, streets, water and trees: © ", ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
-      " (ODbL), and Overture Maps Foundation. Aircraft: ", ["adsb.lol", "https://adsb.lol/"], " (ODbL). Weather: ",
+      " (ODbL), and Overture Maps Foundation. Aircraft: ", ["adsb.fi", "https://adsb.fi/"], " (non-commercial) with ",
+      ["adsb.lol", "https://adsb.lol/"], " (ODbL) fallback. Weather: ",
       ["Open-Meteo", "https://open-meteo.com/"], " (CC BY 4.0). Built on ", ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
       " by Philip Anderson (MIT). "
     ],
