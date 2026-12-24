@@ -31,7 +31,8 @@ export function entityOf(v: Vehicle, now: number, color: string): Entity {
 export function alertEvents(list: Alert[], now: number): CityEvent[] {
   const out: CityEvent[] = [], seen = new Set<string>();
   for (const a of list) {
-    const title = plain(a.title, 140), text = plain(a.text, 500); if (!title || (a.to && a.to < now) || seen.has(title) || !/Frankfurt|\bRMV\b|traffiQ|\bVGF\b|S-Bahn Rhein-Main|Offenbach \(?a?m? ?Main|Offenbach\(Main\)/.test(title + ' ' + text)) continue; seen.add(title);
+    // some publishers head a notice with no more than "Information.": its own words then say what it is
+    const text = plain(a.text, 500), head = plain(a.title, 140), title = /^(information(en)?|info|hinweis|meldung)\s*[.:!]?$/i.test(head) ? plain(a.text, 140) : head; if (!title || (a.to && a.to < now) || seen.has(title) || !/Frankfurt|\bRMV\b|traffiQ|\bVGF\b|S-Bahn Rhein-Main|Offenbach \(?a?m? ?Main|Offenbach\(Main\)/.test(title + ' ' + text)) continue; seen.add(title);
     out.push({ id: 'transit-realtime:' + a.id, kind: 'transit-alert', source: 'transit-realtime', title, detail: text || undefined, t: a.from && a.from < now ? a.from : now, start: a.from, end: a.to, severity: a.effect === 1 ? 2 : 1, basis: 'observed', url: /^https:/.test(a.url ?? '') ? a.url : undefined, props: {} });
   }
   return out.slice(0, 40);

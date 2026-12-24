@@ -79,6 +79,7 @@ describe.skipIf((process.env.CITY ?? 'boston') !== 'frankfurt')('Frankfurt, live
       ...m(2, [...s(1, 'al'), ...m(5, [...i(7, 1), ...m(10, [...m(1, [...s(1, 'No service'), ...s(2, 'en')]), ...m(1, [...s(1, 'S8: kein Halt in Frankfurt'), ...s(2, 'de')])])])])]);
     const n = readNews(file, (t) => t !== 'zz');
     it('keeps early running, cancellations and only our trips', () => { expect(n.t).toBe(1798110000e3); expect([...n.trips.keys()]).toEqual(['a/20261224', 'b/20261224']); expect(n.trips.get('a/20261224')!.at).toEqual([[3, 180, undefined], [4, undefined, -60]]); expect(n.trips.get('b/20261224')!.cancelled).toBe(true); });
+    it('heads a notice that only says "Information." with its own words', () => { expect(alertEvents([{ ...n.alerts[0], title: 'Information.', text: 'Frankfurt: Aufzug außer Betrieb' }], AT).map((e) => e.title)).toEqual(['Frankfurt: Aufzug außer Betrieb']); });
     it('keeps alerts about this city, in German', () => { expect(alertEvents(n.alerts, AT).map((e) => [e.title, e.severity])).toEqual([['S8: kein Halt in Frankfurt', 2]]); expect(alertEvents([{ ...n.alerts[0], title: 'U3 in Hamburg unterbrochen' }], AT)).toEqual([]); });
     it('refuses a file cut short', () => expect(() => readNews(file.subarray(0, file.length - 5), () => true)).toThrow());
   });

@@ -73,7 +73,7 @@ export interface City {
     /** who runs this, and what it is not */
     standing?: string;
     /** the local name of the bike share, and of any layer in the Layers panel by its id */
-    bikeshare?: string; layers?: Record<string, string>;
+    bikeshare?: string; layers?: Record<string, string>; /** headings in the layers panel, by the engine's name */ groups?: Record<string, string>; /** most entries of one kind of event in the city activity list */ feedMax?: Record<string, number>;
     /** short paragraphs for About, on what else this city has to find */
     more?: string[];
     /** what moves here and how that is known, after the description in About; for a city whose trains, buses and ferries are not all live */
