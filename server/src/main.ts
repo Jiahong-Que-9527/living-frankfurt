@@ -97,6 +97,8 @@ function file(req: IncomingMessage, res: ServerResponse, u: URL) {
   if (rel.includes('\0') || rel.split(/[/\\]/).includes('..')) { res.writeHead(400).end(); return; }
   const city = rel.startsWith('city/'), key = clientKey(req, TRUST); if (!allow(key, city || rel.startsWith('assets/') ? 'tiles' : 'page')) return tooMany(res);
   if (rel === '' || rel === 'index.html') return stat(join(DIST, 'index.html')) ? index(req, res) : void res.writeHead(503, { 'content-type': 'text/plain' }).end('not built yet: npm run build');
+  // a city's own page reads at /name as well as /name.html
+  if (!city && !extname(rel) && stat(join(DIST, rel + '.html'))) rel += '.html';
   if (/^city\/past\/[^/]+\//.test(rel)) return past(res, rel);
   if (/^city\/tours\/(audio|img)\//.test(rel)) return tourMedia(res, rel);
   if (/^city\/wiki\//.test(rel)) return wiki(req, res, rel);

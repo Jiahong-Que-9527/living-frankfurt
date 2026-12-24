@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
 import type { Entity } from '../../../shared/model.ts';
 import { toLat, toLon, toX } from '../../../shared/geo.ts';
 import { localTime } from '../../../server/src/core/adapter.ts';
@@ -101,4 +102,10 @@ describe.skipIf((process.env.CITY ?? 'boston') !== 'frankfurt')('Frankfurt, live
 
   it('has a rule for each subject, by its own name', () => { const ids = RULES.map((r) => r.id); expect(new Set(ids).size).toBe(ids.length); for (const k of ['fra-runways', 'weather', 'river', 'transit']) expect(ids).toContain(k); });
   it('says nothing, and does not fail, when no source has answered', () => { const out: unknown[] = [], c: any = { now: AT, env: () => undefined, entities: () => [] as Entity[], events: () => [], emit: (o: unknown) => out.push(o), baseline: () => ({ n: 0, mean: 0, sd: 0 }), seenBefore: () => false }; for (const r of RULES) r.run(c); expect(out).toEqual([]); });
+});
+
+describe('privacy page', () => {
+  const page = readFileSync(new URL('../static/privacy.html', import.meta.url), 'utf8');
+  it('loads nothing from anywhere and runs no script', () => { expect(page).not.toMatch(/<script|<img|<iframe|@import|url\(|<link[^>]+href="http/i); });
+  it('says nothing about ships, which the site no longer shows', () => { expect(page).not.toMatch(/\bships?\b|vessel/i); });
 });
