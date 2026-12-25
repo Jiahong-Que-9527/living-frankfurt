@@ -123,7 +123,7 @@
       " (CC0), Wikipedia (CC BY-SA 4.0) and Wikimedia Commons, credited on each card. Built on ",
       ["Living Boston", "https://github.com/RealMithrandir/living-boston"],
       " by Philip Anderson (MIT). ",
-      ["Impressum", "https://airque.org/impressum"], " · ", ["Privacy", "/privacy"]
+      ["AirQue", "https://airque.org"], " · ", ["Impressum", "https://airque.org/impressum"], " · ", ["Privacy", "/privacy"]
     ],
     "standing": "A personal, non-commercial project by Jiahong Que, who also builds AirQue, an open aviation data project. Not affiliated with or endorsed by Fraport, the City of Frankfurt or any data provider. Not for navigation, safety or travel decisions."
   },
